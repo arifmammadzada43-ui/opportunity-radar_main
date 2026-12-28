@@ -1,0 +1,255 @@
+<!doctype html>
+<html lang="en">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Opportunity Radar</title>
+<link rel="icon" href="data:,">
+<style>
+:root { color-scheme: dark; --bg:#0c0f12; --panel:#14191e; --raised:#1b2127; --line:#29313a; --text:#eef1f3; --dim:#9da8b3; --accent:#e5b567; --ok:#7cc79a; --bad:#ee8f80; }
+* { box-sizing: border-box; }
+body { margin:0; background:var(--bg); color:var(--text); font:15px/1.55 system-ui, -apple-system, "Segoe UI", sans-serif; }
+main, header { max-width:1120px; margin:auto; padding:0 24px; }
+header { display:flex; flex-wrap:wrap; gap:16px; align-items:center; justify-content:space-between; padding-top:28px; padding-bottom:20px; }
+h1 { font-size:22px; margin:0; letter-spacing:-.01em; }
+h2 { font-size:17px; margin:40px 0 4px; }
+h3 { font-size:17px; line-height:1.35; margin:0; }
+h4 { font-size:13px; color:var(--dim); font-weight:600; margin:0 0 2px; }
+p { margin:0; } .dim { color:var(--dim); }
+a { color:var(--accent); overflow-wrap:anywhere; }
+button { font:inherit; font-weight:600; color:#1a1408; background:var(--accent); border:0; border-radius:8px; padding:10px 18px; cursor:pointer; }
+button:disabled { opacity:.55; cursor:default; }
+:focus-visible { outline:2px solid var(--accent); outline-offset:3px; }
+.notice { border:1px solid var(--line); background:var(--panel); border-radius:10px; padding:12px 16px; margin-bottom:12px; }
+.notice.bad { border-color:var(--bad); }
+.stats { display:grid; grid-template-columns:repeat(4,1fr); border:1px solid var(--line); border-radius:12px; background:var(--panel); }
+.stats div { padding:16px 20px; } .stats div + div { border-left:1px solid var(--line); }
+.stats strong { display:block; font-size:24px; line-height:1.3; font-weight:650; } .stats strong.time { font-size:17px; line-height:31px; }
+.list { margin-top:14px; border:1px solid var(--line); border-radius:12px; background:var(--panel); overflow:hidden; }
+.list > * + * { border-top:1px solid var(--line); }
+summary { display:grid; grid-template-columns:64px 1fr auto; gap:18px; align-items:center; padding:18px 20px; cursor:pointer; list-style:none; }
+summary::-webkit-details-marker { display:none; }
+summary:hover { background:var(--raised); } summary:focus-visible { outline-offset:-3px; }
+.score { font-size:30px; font-weight:680; line-height:1; color:var(--accent); font-variant-numeric:tabular-nums; } .score small { display:block; font-size:12px; font-weight:400; color:var(--dim); margin-top:4px; }
+.meta { font-size:13px; color:var(--dim); margin-top:3px; } .why { margin-top:6px; }
+.money { text-align:right; font-weight:600; white-space:nowrap; } .money small { display:block; color:var(--dim); font-weight:400; }
+.body { padding:4px 20px 24px 102px; display:grid; grid-template-columns:1fr 1fr; gap:18px 36px; }
+.wide { grid-column:1/-1; }
+.bar { display:grid; grid-template-columns:130px 90px 52px 1fr; gap:12px; align-items:center; font-size:13px; padding:5px 0; }
+.track { height:6px; background:var(--line); border-radius:3px; } .fill { height:100%; background:var(--accent); border-radius:3px; }
+ul { margin:0; padding-left:18px; } blockquote { margin:2px 0 8px; color:var(--dim); }
+.row { display:grid; grid-template-columns:220px 120px 1fr; gap:16px; padding:9px 20px; font-size:14px; }
+.ok { color:var(--ok); } .failed { color:var(--bad); }
+.empty { padding:32px 20px; } footer { color:var(--dim); font-size:13px; padding:32px 0 48px; max-width:75ch; }
+[role=tablist] { display:flex; gap:4px; padding:0 20px 0 102px; border-bottom:1px solid var(--line); overflow-x:auto; }
+[role=tab] { background:none; color:var(--dim); border-radius:0; padding:10px 12px; border-bottom:2px solid transparent; white-space:nowrap; }
+[role=tab][aria-selected=true] { color:var(--text); border-bottom-color:var(--accent); }
+[role=tab]:focus-visible { outline-offset:-2px; }
+.panel { padding-top:20px; } .panel[hidden] { display:none; }
+ol { margin:0; padding-left:20px; } .plan { display:grid; grid-template-columns:110px 1fr; gap:6px 16px; margin:0; } .plan dt { color:var(--dim); } .plan dd { margin:0; }
+.warn { border-left:3px solid var(--accent); padding:2px 0 2px 14px; }
+.scroll { overflow-x:auto; } table { width:100%; border-collapse:collapse; font-size:14px; } th, td { text-align:left; vertical-align:top; padding:9px 14px 9px 0; border-bottom:1px solid var(--line); } th { font-weight:600; } tbody th { color:var(--dim); width:150px; }
+.country { border:1px solid var(--line); border-radius:10px; } .country > summary { display:block; padding:14px 16px; } .country > summary::after { content:'Show'; float:right; color:var(--accent); font-size:13px; } .country[open] > summary::after { content:'Hide'; }
+.country > div { padding:0 16px 16px; } .country h4 { font-size:14px; color:var(--text); margin:18px 0 6px; }
+.fact { padding:7px 0; } .fact small { display:block; color:var(--dim); font-size:12.5px; } .tag { font-size:12px; font-weight:600; margin-right:8px; }
+.confirmed { color:var(--ok); } .recommendation { color:#9cc3ee; } .check { color:var(--accent); } .unclear { color:var(--bad); }
+@media (max-width:720px) {
+  [role=tablist] { padding-left:8px; padding-right:8px; } [role=tab] { padding:10px 8px; font-size:14px; } .plan { grid-template-columns:1fr; gap:0; } .plan dd { margin-bottom:8px; }
+  main, header { padding-left:16px; padding-right:16px; }
+  .stats { grid-template-columns:1fr 1fr; } .stats div:nth-child(3) { border-left:0; } .stats div:nth-child(n+3) { border-top:1px solid var(--line); }
+  summary { grid-template-columns:52px 1fr; } .money { grid-column:2; text-align:left; } .money small { display:inline; margin-left:6px; }
+  .body { grid-template-columns:1fr; padding-left:20px; }
+  .bar { grid-template-columns:1fr 60px 48px; } .bar span:last-child { grid-column:1/-1; }
+  .row { grid-template-columns:1fr auto; } .row span:last-child { grid-column:1/-1; }
+}
+</style>
+<header>
+  <div><h1>Opportunity Radar</h1><p class="dim" id="schedule">Loading…</p></div>
+  <button id="run">Update now</button>
+</header>
+<main>
+  <div id="notices" role="status"></div>
+  <section class="stats" id="stats" aria-label="Overview"></section>
+  <h2>Top 5 opportunities</h2>
+  <p class="dim">Scores and costs are preliminary automated assessments, not verified market facts. Open one for sources and reasoning.</p>
+  <div class="list" id="top"></div>
+  <h2>Latest discoveries</h2>
+  <div class="list" id="latest"></div>
+  <h2>Sources in the last update</h2>
+  <div class="list" id="sources"></div>
+  <footer>Score out of 100: market demand 25, competition gap 20, low startup cost 20, profit potential 15, scalability 10, future relevance 10. Startup cost points follow a fixed rule. For opportunities found by local rules, demand points count matching news items, and the remaining points, costs, risks and competitor types are preset estimates per business type. Opportunities marked Claude Code were scored by AI. Links and quotes about opportunities always come from collected items. Start plans are suggestions. Legal notes for Azerbaijan and Germany are general information with the date each source was checked, not legal advice.</footer>
+</main>
+<script>
+const $ = (id) => document.getElementById(id);
+// All text goes in as text nodes, so collected content can never run as HTML.
+function el(tag, props = {}, ...children) {
+  const node = Object.assign(document.createElement(tag), props);
+  node.append(...children.flat().filter((c) => c != null));
+  return node;
+}
+const euro = (n) => '€' + n.toLocaleString('en');
+const date = (iso) => new Date(iso).toLocaleDateString('en-GB', { day: 'numeric', month: 'short', year: 'numeric' });
+const time = (iso) => new Date(iso).toLocaleString('en-GB', { day: 'numeric', month: 'short', hour: '2-digit', minute: '2-digit' });
+const LABELS = { market_demand: 'Market demand', competition_gap: 'Competition gap', low_startup_cost: 'Low startup cost', profit_potential: 'Profit potential', scalability: 'Scalability', future_relevance: 'Future relevance' };
+const field = (title, content, cls = '') => el('div', { className: cls }, el('h4', {}, title), typeof content === 'string' ? el('p', {}, content) : content);
+const bullets = (items) => el('ul', {}, items.map((i) => el('li', {}, i)));
+
+let legal;
+let tabCount = 0;
+const TAGS = { confirmed: 'Confirmed', recommendation: 'Our advice', check: 'Confirm with an expert', unclear: 'Law unclear' };
+const link = (url, text) => el('a', { href: url, target: '_blank', rel: 'noopener noreferrer' }, text);
+
+// Panels are built the first time they are opened.
+function tabs(items) {
+  const id = `t${++tabCount}`;
+  const buttons = items.map(([label], i) => el('button', { type: 'button', id: `${id}b${i}` }, label));
+  const panels = items.map((_, i) => el('div', { className: 'body panel', id: `${id}p${i}`, hidden: true }));
+  const select = (n, focus) => buttons.forEach((b, i) => {
+    b.setAttribute('aria-selected', i === n);
+    b.tabIndex = i === n ? 0 : -1;
+    panels[i].hidden = i !== n;
+    if (i !== n) return;
+    if (!panels[i].childNodes.length) panels[i].append(...items[i][1]());
+    if (focus) b.focus();
+  });
+  buttons.forEach((b, i) => {
+    b.setAttribute('role', 'tab');
+    b.setAttribute('aria-controls', `${id}p${i}`);
+    panels[i].setAttribute('role', 'tabpanel');
+    panels[i].setAttribute('aria-labelledby', b.id);
+    b.onclick = () => select(i);
+    b.onkeydown = (e) => {
+      const step = { ArrowRight: 1, ArrowLeft: -1 }[e.key];
+      if (step) { e.preventDefault(); select((i + step + items.length) % items.length, true); }
+    };
+  });
+  const bar = el('div', {}, buttons);
+  bar.setAttribute('role', 'tablist');
+  select(0);
+  return [bar, ...panels];
+}
+
+const table = (head, rows) => el('div', { className: 'scroll' }, el('table', {},
+  el('thead', {}, el('tr', {}, head.map((h) => el('th', { scope: 'col' }, h)))),
+  el('tbody', {}, rows.map(([h, ...cells]) => el('tr', {}, el('th', { scope: 'row' }, h), cells.map((c) => el('td', {}, c)))))));
+const plan = (rows) => el('dl', { className: 'plan' }, rows.flatMap(([k, v]) => [el('dt', {}, k), el('dd', {}, v)]));
+
+function startPanel(o) {
+  const { start: s, specific } = o.guide;
+  return [
+    el('p', { className: 'wide warn' }, specific
+      ? 'Practical suggestions and rough estimates, not market facts. Read the Legal Requirements tab before you take money.'
+      : 'General template. No specific plan has been written for this opportunity yet. Read the Legal Requirements tab before you take money.'),
+    field('First steps from zero', el('ol', {}, s.steps.map((x) => el('li', {}, x))), 'wide'),
+    field('What you need', bullets(s.needs)), field('Where to find first customers', bullets(s.find)),
+    field('Getting the first paying client', s.first), field('Testing it cheaply', s.test),
+    field('Starting budget (estimate)', `${euro(o.capital_min_eur)}–${euro(o.capital_max_eur)}. ${o.capital_notes}.`),
+    field('Monthly running costs (estimate)', `${s.monthly ? `${euro(s.monthly[0])}–${euro(s.monthly[1])}. ` : ''}${s.monthly_notes}. Taxes, social and health insurance and your own pay come on top.`),
+    field('First 30 days', plan(s.weeks.map((x, i) => [`Week ${i + 1}`, x])), 'wide'),
+    field('Growth to day 90', plan(s.growth.map((x, i) => [['Days 31–45', 'Days 46–60', 'Days 61–90'][i], x])), 'wide'),
+  ];
+}
+
+function factRow(f) {
+  const refs = f.sources.map((k) => legal.sources[k]);
+  return el('div', { className: 'fact' }, el('span', { className: `tag ${f.status}` }, TAGS[f.status]), f.text,
+    refs.map((r) => el('small', {}, link(r.url, r.title), ` Checked ${date(r.checked)}.${r.jurisdiction ? ` ${r.jurisdiction}.` : ''}${r.note ? ` ${r.note}` : ''}`)));
+}
+
+function countrySection(code, o) {
+  const c = legal.countries[code];
+  const own = o.guide.topics?.map((t) => legal.topics[t]);
+  const group = (title, facts) => [el('h4', {}, title), ...facts.map(factRow)];
+  const special = !own ? [el('h4', {}, 'Rules for this business'), el('p', { className: 'warn' }, 'Not researched yet. Ask the authorities below which permits this business needs.')]
+    : own.length ? own.flatMap((t) => group(`Rules for this business: ${t.label}`, t[code].facts))
+    : [el('h4', {}, 'Rules for this business'), el('p', {}, 'No special permit topic was identified. Confirm this with the authorities below.')];
+  return el('details', { className: 'country wide' },
+    el('summary', {}, el('strong', {}, `${c.name} ${c.flag}`), el('span', { className: 'dim' }, ` Legal complexity: ${o.guide.comparison[code].label}`)),
+    el('div', {}, el('p', { className: 'dim' }, `Jurisdiction: ${c.jurisdiction}`), special, c.sections.flatMap((s) => group(s.title, s.facts)),
+      el('h4', {}, 'Who to ask'), el('ul', {}, c.authorities.map((a) => el('li', {}, a.url ? link(a.url, a.name) : a.name, `: ${a.role}`)))));
+}
+
+function legalPanel(o) {
+  const c = o.guide.comparison;
+  return [
+    el('p', { className: 'wide warn' }, 'General information, not binding legal advice. Rules change and your situation matters. Confirm anything important with the authority, a lawyer or a tax adviser.'),
+    field('Where is it easier to test?', c.verdict.text, 'wide'),
+    field('Comparison (our summary of the facts below)', table(['', 'Azerbaijan 🇦🇿', 'Germany 🇩🇪'], c.rows.map((r) => [r.label, r.AZ, r.DE])), 'wide'),
+    field('What the labels mean', el('p', {}, ['confirmed', 'recommendation', 'check', 'unclear'].map((k) => el('span', { className: `tag ${k}` }, TAGS[k])),
+      '“Confirmed” means we read it in the linked source on the date shown.'), 'wide'),
+    countrySection('AZ', o), countrySection('DE', o),
+  ];
+}
+
+function card(o) {
+  const bars = Object.entries(o.breakdown).map(([k, c]) => {
+    const fill = el('div', { className: 'fill' });
+    fill.style.width = (100 * c.points / c.max) + '%';
+    return el('div', { className: 'bar' }, el('span', {}, LABELS[k]), el('div', { className: 'track' }, fill), el('span', {}, `${c.points} / ${c.max}`), el('span', { className: 'dim' }, c.reason));
+  });
+  return el('details', {},
+    el('summary', {},
+      el('div', { className: 'score' }, String(o.score), el('small', {}, 'of 100')),
+      el('div', {}, el('h3', {}, o.name), el('p', { className: 'meta' }, `${o.industry} · ${o.countries.join(', ')} · Discovered ${date(o.discovered_at)}`), el('p', { className: 'why' }, o.description)),
+      el('div', { className: 'money' }, `${euro(o.capital_min_eur)}–${euro(o.capital_max_eur)}`, el('small', {}, 'to start (estimate)'))),
+    tabs([['Business Opportunity', () => [
+      field('What the sources say', el('div', {}, o.sources.map((s) => el('div', {}, el('a', { href: s.url, target: '_blank', rel: 'noopener noreferrer' }, s.title), ` (${s.source})`, el('blockquote', {}, `“${s.quote}”`)))), 'wide'),
+      field('Why this opportunity exists (interpretation)', o.why_now, 'wide'),
+      field('Problem', o.problem), field('Target customers', o.target_customers),
+      field('Revenue model', o.revenue_model), field('What the money is for (estimate)', o.capital_notes),
+      field('Main risks', bullets(o.risks)),
+      field('Existing competitors (unverified)', o.competitors.length ? bullets(o.competitors) : 'None named with confidence. That does not mean there are none.'),
+      field('Difficulty', o.difficulty), field('Analysed by', `${o.analyzed_by}, last evidence ${date(o.updated_at)}`),
+      field('Score breakdown', el('div', {}, bars), 'wide')]],
+      ['How to Start', () => startPanel(o)], ['Legal Requirements', () => legalPanel(o)]]));
+}
+
+let failures = 0;
+let shown = '';
+async function load() {
+  let d;
+  try {
+    const res = await fetch('/api/dashboard');
+    if (!res.ok) throw new Error();
+    d = await res.json();
+    failures = 0;
+  } catch {
+    $('notices').replaceChildren(el('p', { className: 'notice bad' }, 'The dashboard cannot reach its server. Check that “npm start” is still running.'));
+    if (++failures < 20) setTimeout(load, 5000);
+    return;
+  }
+  const running = d.last_run?.status === 'running';
+  $('run').disabled = running;
+  $('run').textContent = running ? 'Updating…' : 'Update now';
+  $('schedule').textContent = d.next_run ? `Next daily update: ${time(d.next_run)}` : 'Daily updates are off';
+
+  const notices = [];
+  if (d.last_run?.status === 'failed') notices.push(el('p', { className: 'notice bad' }, `The last update (${time(d.last_run.started_at)}) failed: ${d.last_run.message}`));
+  $('notices').replaceChildren(...notices);
+
+  const stat = (label, value, cls = '') => el('div', {}, el('strong', { className: cls }, String(value)), el('span', { className: 'dim' }, label));
+  $('stats').replaceChildren(
+    stat('Opportunities found', d.counts.opportunities), stat('Under €1,000 to start', d.counts.under_1000),
+    stat('Source items collected', d.counts.items),
+    stat('Latest successful update', d.last_success ? time(d.last_success.finished_at) : 'None yet', 'time'));
+
+  legal = d.legal;
+  const empty = (text) => [el('p', { className: 'empty dim' }, text)];
+  // Redraw only when something changed, so an open guide does not close while an update runs.
+  const now = JSON.stringify([d.top, d.latest]);
+  if (now !== shown) {
+    shown = now;
+    $('top').replaceChildren(...(d.top.length ? d.top.map(card) : empty('No opportunities yet. They appear here after the first successful update.')));
+    $('latest').replaceChildren(...(d.latest.length ? d.latest.map(card) : empty('Nothing discovered yet.')));
+  }
+  const STATUS = { ok: 'Working', failed: 'Failed', not_configured: 'Not set up' };
+  $('sources').replaceChildren(...(d.last_run?.sources.length ? d.last_run.sources.map((s) => el('div', { className: 'row' }, el('span', {}, s.source), el('span', { className: s.status }, STATUS[s.status]), el('span', { className: 'dim' }, s.detail ?? `${s.found} items, ${s.new} new`))) : empty(running ? 'Update in progress.' : 'No update has run yet.')));
+  if (running) setTimeout(load, 3000);
+}
+$('run').onclick = async () => {
+  $('run').disabled = true;
+  await fetch('/api/run', { method: 'POST', headers: { 'x-radar': '1' } }).catch(() => {});
+  load();
+};
+load();
+</script>
+</html>
