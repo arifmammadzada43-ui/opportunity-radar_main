@@ -1,7 +1,7 @@
 import { readFile } from 'node:fs/promises';
 import http from 'node:http';
+import { dashboardData } from './dashboard.js';
 import { openDb } from './db.js';
-import { guideFor, LEGAL } from './guide/index.js';
 import { runUpdate } from './pipeline.js';
 import { isDue, nextRun, parseTime } from './schedule.js';
 
@@ -13,6 +13,7 @@ const PUBLIC_COOLDOWN_MS = 10 * 60_000; // Visitors can start at most one update
 const dailyTime = parseTime(process.env.DAILY_RUN_TIME_UTC);
 const db = openDb();
 const page = new URL('../public/index.html', import.meta.url);
+const azerbaijani = new URL('../public/az.json', import.meta.url);
 
 async function update(trigger) {
   try {
@@ -32,19 +33,7 @@ if (dailyTime) {
 // Render's free disk is wiped on restart, so collect news again when the database is empty.
 if (PUBLIC && !db.lastRun()) update('manual');
 
-const withGuide = (o) => ({ ...o, guide: guideFor(o) });
-
-function dashboard() {
-  return {
-    legal: LEGAL,
-    counts: db.counts(),
-    top: db.topOpportunities(5).map(withGuide),
-    latest: db.latestOpportunities(50).map(withGuide),
-    last_run: db.lastRun(),
-    last_success: db.lastSuccessfulRun(),
-    next_run: dailyTime ? nextRun(db, dailyTime).toISOString() : null,
-  };
-}
+const dashboard = () => dashboardData(db, dailyTime ? nextRun(db, dailyTime).toISOString() : null);
 
 const json = (res, code, body) => {
   res.writeHead(code, { 'content-type': 'application/json', 'cache-control': 'no-store' });
@@ -61,6 +50,10 @@ http.createServer(async (req, res) => {
         'content-security-policy': "default-src 'self'; style-src 'unsafe-inline'; script-src 'unsafe-inline'; img-src data:",
       });
       return res.end(await readFile(page));
+    }
+    if (route === 'GET /az.json') {
+      res.writeHead(200, { 'content-type': 'application/json; charset=utf-8', 'cache-control': 'no-cache' });
+      return res.end(await readFile(azerbaijani));
     }
     if (route === 'GET /api/dashboard') return json(res, 200, dashboard());
     if (route === 'POST /api/run') {

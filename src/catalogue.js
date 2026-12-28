@@ -1,10 +1,13 @@
+import { CORE_PROFILES, LIBRARY } from './library.js';
+import { INDUSTRY_OF } from './taxonomy.js';
+
 // Business models the rule-based analyser can recognise. No AI and no network involved.
 // signals: phrases (regular expressions) that suggest a need when found in a headline or summary.
 // Capital, points and all texts are general editorial estimates, not researched market data.
 // points: [competition_gap /20, profit_potential /15, scalability /10, future_relevance /10]
 const m = (id, name, industry, capital, difficulty, points, signals, text) => ({ id, name, industry, capital, difficulty, points, signals, ...text });
 
-export const CATALOGUE = [
+const CORE = [
   m('repair', 'Mobile repair service for household goods', 'Local services', [150, 800], 'Medium', [11, 8, 3, 8],
     ['right to repair', 'repair (shops?|cafes?|services?|costs?)', 'refurbish(ed|ing)', 'throwaway culture'],
     { description: 'Repair appliances, bikes or furniture at the customer\'s home for a fixed call-out price.', problem: 'Replacing broken goods is expensive and local repairers can be hard to find.', customers: 'Households, landlords and small offices', capital_notes: 'Hand tools, common spare parts, liability insurance', revenue: 'Call-out fee plus labour and parts', competition: ['Local repair shops', 'Manufacturer service centres'], risks: ['Liability for faulty repairs', 'Spare parts may be unavailable', 'Electrical work may require certification'] }),
@@ -78,3 +81,7 @@ export const CATALOGUE = [
     ['small farm(s|ers?|holders?)', 'farmers? (protests?|markets?|incomes?|struggl\\w+)', 'local (food|produce)', 'farm shops?'],
     { description: 'Set up pre-orders, pick-up points and simple marketing for a group of farms.', problem: 'Small farms earn little through wholesalers and lack time for sales.', customers: 'Small farms, and households wanting local produce', capital_notes: 'Order page, crates, local advertising', revenue: 'Commission on orders or monthly fee', competition: ['Veg-box schemes', 'Farmers\' markets'], risks: ['Perishable goods', 'Low margins', 'Seasonal supply'] }),
 ];
+
+// Every entry gets its industry from its subcategory, so the classification is kept in one place.
+export const CATALOGUE = [...CORE.map((e) => ({ ...e, ...CORE_PROFILES[e.id] })), ...LIBRARY]
+  .map((e) => ({ ...e, industry: INDUSTRY_OF.get(e.sub).name }));

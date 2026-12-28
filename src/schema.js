@@ -2,6 +2,7 @@
 import { z } from 'zod';
 import { TOPICS } from './guide/legal.js';
 import { MAX_POINTS } from './score.js';
+import { INDUSTRY_OF } from './taxonomy.js';
 
 const text = z.string().trim().min(1);
 const criterion = (key) => z.object({ points: z.number().int().min(0).max(MAX_POINTS[key]), reason: text });
@@ -21,6 +22,7 @@ const StartGuide = z.object({
 export const FindingsSchema = z.object({
   opportunities: z.array(z.object({
     name: text, description: text, problem: text, target_customers: text, industry: text,
+    sub: z.enum([...INDUSTRY_OF.keys()]).optional(),                // subcategory id from taxonomy.js, sets the industry
     countries: z.array(text).min(1),
     why_now: text,
     evidence: z.array(z.object({ source_id: z.number().int(), quote: text })),

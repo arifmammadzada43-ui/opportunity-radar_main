@@ -15,6 +15,10 @@ Requires Node.js 22.13 or later.
 
 **Claude Code (optional, manual).** Open this folder in Claude Code and ask it to "analyse the radar items". This can find ideas outside the catalogue. It counts towards the usage limits of your existing plan. Keep any pay-as-you-go extra usage switched off in your Claude settings, and do not set an Anthropic API key, if you want no possibility of charges. The app never starts Claude Code itself.
 
+## Industries
+
+`src/taxonomy.js` lists industries and subcategories; add new ones there. `src/library.js` holds opportunity profiles written with AI for subcategories the original catalogue did not cover. The website marks an opportunity as **seen in the news** only when current items match it. All others are shown as **AI suggestions**. Neither label means the market has been verified.
+
 ## How to start and legal guide
 
 Each opportunity has three tabs: **Business Opportunity**, **How to Start** and **Legal Requirements** (Azerbaijan, Germany and a comparison).

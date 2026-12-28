@@ -11,6 +11,12 @@ Hard rule from the owner: zero additional spending. Never add paid APIs, AI API 
 4. Never invent statistics, sources or companies. Name competitors only when certain they exist. Score cautiously.
 5. Run `npm run import` and report what was saved and dropped.
 
+## Industries and the opportunity library
+
+- `src/taxonomy.js` holds industries and subcategories. Set `sub` on every new finding to the closest subcategory id.
+- `src/library.js` holds AI-written profiles. Add one only if it is a specific business that no existing entry covers. Fill in every field, treat figures as cautious estimates, and never describe an entry as verified.
+- Every new English text needs an Azerbaijani translation in `public/az.json`.
+
 ## Legal facts (`src/guide/legal.js`)
 
 - Azerbaijan and Germany only. Use official sources first: legislation, tax service, migration, chambers.

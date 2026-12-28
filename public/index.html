@@ -78,11 +78,24 @@ section.block { padding-top:60px; }
 #toast { margin-top:12px; padding:10px 12px; border-radius:8px; background:var(--ok-bg); color:var(--ok); font-size:14.5px; }
 
 /* Filters */
-.filters { display:grid; grid-template-columns:1.6fr repeat(4,1fr); gap:14px; margin-top:22px; background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
+.filters { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; margin-top:22px; background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:18px; }
 .filters label { display:block; font-size:14px; font-weight:600; min-width:0; }
 .filters input, .filters select { display:block; width:100%; min-height:44px; margin-top:6px; padding:8px 12px; border:1px solid var(--line-strong); border-radius:9px; background-color:#fff; color:var(--text); font:inherit; font-size:15.5px; font-weight:400; }
 .filters input:hover, .filters select:hover { border-color:var(--blue); }
 .result { display:flex; flex-wrap:wrap; gap:4px 18px; align-items:center; min-height:42px; margin-top:12px; color:var(--dim); font-size:15px; }
+
+#morefilters { grid-column:1/-1; } #morefilters > summary { padding:4px 0; } #morefilters > div { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); gap:14px; padding-top:8px; }
+.sectors { display:grid; grid-template-columns:repeat(3,minmax(0,1fr)); gap:14px; margin-top:22px; }
+.sector { display:flex; flex-direction:column; justify-content:flex-start; width:100%; text-align:left; background:#fff; border:1px solid var(--line); border-radius:var(--radius); padding:17px 18px; font:inherit; color:var(--text); cursor:pointer; }
+.sector:hover { border-color:var(--blue); background:var(--soft); } .sector[aria-pressed=true] { border-color:var(--blue); box-shadow:inset 0 0 0 1px var(--blue); background:var(--tint); }
+.sector strong { display:flex; width:100%; justify-content:space-between; gap:12px; font-size:17px; line-height:1.35; font-weight:640; } .sector strong span { color:var(--blue); font-variant-numeric:tabular-nums; }
+.sector small { display:block; margin-top:7px; font-size:14px; line-height:1.5; color:var(--dim); }
+.badge { display:inline-block; font-size:13px; font-weight:620; line-height:1.5; border-radius:6px; padding:1px 8px; }
+.badge.news { background:var(--ok-bg); color:var(--ok); } .badge.idea { background:#eceff4; color:#465369; }
+.facts { display:grid; grid-template-columns:repeat(4,minmax(0,1fr)); margin:0; border:1px solid var(--line); border-radius:10px; background:var(--soft); padding:6px 4px; }
+.facts div { padding:10px 14px; } .facts dt { font-size:14px; line-height:1.4; color:var(--dim); } .facts dd { margin:2px 0 0; font-weight:620; line-height:1.4; }
+.kinds { display:grid; grid-template-columns:1fr 1fr; gap:14px 40px; margin-top:20px; } .kinds p { margin-top:5px; color:var(--dim); }
+.moreopp { display:flex; justify-content:center; margin-top:18px; }
 
 /* Opportunities */
 .list { display:grid; grid-template-columns:minmax(0,1fr); gap:14px; margin-top:20px; }
@@ -139,20 +152,22 @@ thead th { background:var(--soft); } tbody tr { border-top:1px solid var(--line)
 footer { background:#fff; border-top:1px solid var(--line); margin-top:72px; padding:34px 0 46px; font-size:14.5px; color:var(--dim); }
 footer p { max-width:92ch; } footer p + p { margin-top:10px; } footer strong { color:var(--text); }
 
-@media (max-width:980px) {
-  .hero .wrap { grid-template-columns:1fr; gap:36px; padding-top:44px; padding-bottom:44px; }
-  .filters { grid-template-columns:1fr 1fr; } .filters .search { grid-column:1/-1; }
+@media (max-width:1120px) {
   .top .wrap { flex-wrap:wrap; gap:0 16px; padding-top:10px; }
   .lang { margin-left:auto; }
   .nav { order:3; width:100%; margin:6px -12px 0; overflow-x:auto; padding-bottom:6px; }
   html { scroll-padding-top:122px; }
+}
+@media (max-width:980px) {
+  .hero .wrap { grid-template-columns:1fr; gap:36px; padding-top:44px; padding-bottom:44px; }
+  .filters, #morefilters > div { grid-template-columns:repeat(2,minmax(0,1fr)); } .sectors { grid-template-columns:repeat(2,minmax(0,1fr)); } .facts { grid-template-columns:repeat(2,minmax(0,1fr)); }
 }
 @media (max-width:760px) {
   .wrap { padding-left:16px; padding-right:16px; }
   .hero .lead { font-size:17px; }
   .actions .btn { flex:1 1 100%; }
   section.block { padding-top:46px; }
-  .steps { grid-template-columns:1fr; gap:22px; }
+  .steps { grid-template-columns:1fr; gap:22px; } .kinds { grid-template-columns:1fr; }
   .nav a { font-size:14.5px; padding:8px 10px; }
   .opp > summary { grid-template-columns:66px minmax(0,1fr); gap:12px 14px; align-items:start; padding:16px; }
   .score { font-size:25px; padding:10px 4px 8px; }
@@ -167,7 +182,7 @@ footer p { max-width:92ch; } footer p + p { margin-top:10px; } footer strong { c
   .country > summary, .country > div { padding-left:14px; padding-right:14px; }
 }
 @media (max-width:460px) {
-  .filters { grid-template-columns:1fr; padding:16px; }
+  .filters, #morefilters > div, .sectors { grid-template-columns:minmax(0,1fr); } .filters { padding:16px; } .facts div { padding:8px 10px; }
   .stats { gap:10px; padding-left:16px; padding-right:16px; } .stats strong { font-size:27px; } .stats span { font-size:13px; }
   .glance > h2 { padding-left:16px; } .fresh { padding-left:16px; padding-right:16px; }
   .brand { font-size:16.5px; }
@@ -181,7 +196,7 @@ footer p { max-width:92ch; } footer p + p { margin-top:10px; } footer strong { c
     <svg viewBox="0 0 32 32" aria-hidden="true"><rect width="32" height="32" rx="8" fill="#1c5bc7"/><g fill="none" stroke="#fff" stroke-width="2.6" stroke-linecap="round"><path d="M8 24a16 16 0 0 1 16-16M8 24a9 9 0 0 1 9-9"/></g><circle cx="9.5" cy="22.5" r="2.5" fill="#fff"/></svg>
     Opportunity Radar</a>
   <nav class="nav" id="nav">
-    <a href="#how" data-t="navHow"></a><a href="#top-picks" data-t="navTop"></a><a href="#all" data-t="navAll"></a><a href="#scoring" data-t="navScore"></a><a href="#news" data-t="navNews"></a>
+    <a href="#how" data-t="navHow"></a><a href="#industries" data-t="navInd"></a><a href="#top-picks" data-t="navTop"></a><a href="#all" data-t="navAll"></a><a href="#scoring" data-t="navScore"></a><a href="#news" data-t="navNews"></a>
   </nav>
   <div class="lang" id="lang" role="group"><button type="button" data-lang="az" lang="az" title="Azərbaycanca">AZ</button><button type="button" data-lang="en" lang="en" title="English">EN</button></div>
 </div></header>
@@ -191,7 +206,7 @@ footer p { max-width:92ch; } footer p + p { margin-top:10px; } footer strong { c
     <div>
       <h1 data-t="heroTitle"></h1>
       <p class="lead" data-t="heroLead"></p>
-      <div class="actions"><a class="btn primary" href="#top-picks" data-t="heroCta"></a><a class="btn secondary" href="#how" data-t="heroHow"></a></div>
+      <div class="actions"><a class="btn primary" href="#industries" data-t="heroCta"></a><a class="btn secondary" href="#how" data-t="heroHow"></a></div>
     </div>
     <aside class="glance" id="glance">
       <h2 data-t="glance"></h2>
@@ -208,20 +223,25 @@ footer p { max-width:92ch; } footer p + p { margin-top:10px; } footer strong { c
         <li><h3><span class="num">1.</span><span data-t="how1"></span></h3><p data-t="how1b"></p></li>
         <li><h3><span class="num">2.</span><span data-t="how2"></span></h3><p data-t="how2b"></p></li>
         <li><h3><span class="num">3.</span><span data-t="how3"></span></h3><p data-t="how3b"></p></li>
-      </ol></section>
+      </ol>
+      <div class="kinds"><div><span class="badge news" data-t="evNews"></span><p data-t="evNewsB"></p></div><div><span class="badge idea" data-t="evIdea"></span><p data-t="evIdeaB"></p></div></div></section>
+
+    <section class="block" id="industries"><h2 data-t="indTitle"></h2><p class="sub" data-t="indSub"></p><div class="sectors" id="sectors"></div></section>
 
     <section class="block" id="top-picks"><h2 data-t="topTitle"></h2><p class="sub" data-t="topSub"></p><div class="list" id="top"></div></section>
 
     <section class="block" id="all"><h2 data-t="allTitle"></h2><p class="sub" data-t="allSub"></p>
       <form class="filters" id="filters">
         <label class="search"><span data-t="fSearch"></span><input type="search" id="q" autocomplete="off"></label>
-        <label><span data-t="fIndustry"></span><select id="fi"></select></label>
-        <label><span data-t="fBudget"></span><select id="fb"></select></label>
-        <label><span data-t="fDifficulty"></span><select id="fd"></select></label>
+        <label><span data-t="fIndustry"></span><select id="fi"></select></label><label><span data-t="fSub"></span><select id="fsub"></select></label><label><span data-t="fBudget"></span><select id="fb"></select></label>
+        <details class="more" id="morefilters"><summary><span data-t="fMore"></span></summary><div>
+          <label><span data-t="fProfit"></span><select id="fp"></select></label><label><span data-t="fCompetition"></span><select id="fc"></select></label><label><span data-t="fDifficulty"></span><select id="fd"></select></label><label><span data-t="fChannel"></span><select id="fch"></select></label>
+          <label><span data-t="fAudience"></span><select id="fa"></select></label><label><span data-t="fMarket"></span><select id="fm"></select></label><label><span data-t="fModel"></span><select id="fmo"></select></label><label><span data-t="fEvidence"></span><select id="fe"></select></label>
+        </div></details>
         <label><span data-t="fSort"></span><select id="fs"></select></label>
       </form>
       <div class="result"><span id="count" role="status"></span><button type="button" class="textbtn" id="clear" data-t="fClear" hidden></button></div>
-      <div class="list" id="latest"></div></section>
+      <div class="list" id="latest"></div><div class="moreopp"><button type="button" class="btn secondary" id="showmore" hidden></button></div></section>
 
     <section class="block" id="scoring"><h2 data-t="scoreTitle"></h2><p class="sub" data-t="scoreSub"></p><div class="guide" id="guide"></div></section>
 
@@ -236,31 +256,31 @@ footer p { max-width:92ch; } footer p + p { margin-top:10px; } footer strong { c
 // When you add or change an English text in src/, add its translation there. Anything missing stays in English.
 const UI = {
   en: {
-    skip: 'Skip to the opportunities', navLabel: 'Main menu', langLabel: 'Language', docTitle: 'Opportunity Radar: small-business ideas from the news',
+    skip: 'Skip to the opportunities', navLabel: 'Main menu', langLabel: 'Language', docTitle: 'Opportunity Radar: business opportunities by industry',
     navHow: 'How it works', navTop: 'Top 5', navAll: 'All opportunities', navScore: 'Scoring', navNews: 'News sources',
-    heroTitle: 'Find a business you could start small, based on today’s news',
-    heroLead: 'Opportunity Radar reads public business and technology news and points out where people may need something. For each idea you see what it costs to start, what to do first and which rules apply in Azerbaijan and Germany.',
-    heroCta: 'See the top 5 opportunities', heroHow: 'How it works',
-    glance: 'Right now', sFound: 'opportunities found', sCheap: 'can start for under €1,000', sNews: 'news items read',
+    heroTitle: 'Explore business opportunities in every major industry',
+    heroLead: 'Compare specific business ideas by cost, competition and difficulty. Opportunity Radar checks public news to show which ones are getting attention, and gives you first steps and legal notes for Azerbaijan and Germany.',
+    heroCta: 'Browse by industry', heroHow: 'How it works',
+    glance: 'Right now', sFound: 'opportunity profiles', sCheap: 'seen in current news', sNews: 'news items read',
     updated: (t) => `News last checked: ${t}`, never: 'The news has not been checked yet.', run: 'Check for new opportunities', running: 'Reading the news…',
     schedAuto: 'The news is checked again automatically when someone visits.', schedNext: (t) => `Next automatic check: ${t}`, schedOff: 'Automatic daily checks are off. Use the button to check now.',
     toastFresh: (t) => `You are seeing the latest results. The news was checked at ${t} and is checked again at most every 10 minutes.`, toastDone: 'The results are up to date.',
-    howTitle: 'From a news story to a business plan',
-    how1: 'We read the news', how1b: 'Headlines from well-known public sources such as the BBC, The Guardian and Google Trends are collected.',
-    how2: 'We look for a need', how2b: 'When a story mentions a problem people pay to solve, it is matched with a type of small business and given a score.',
-    how3: 'You get a plan', how3b: 'Open an opportunity to see the news behind it, your first 90 days and the legal rules.',
-    topTitle: 'Top 5 opportunities', topSub: 'The five highest scores right now. Scores and costs are automatic estimates, so use them as a starting point for your own research.',
-    allTitle: 'All opportunities', allSub: 'Search or narrow the list to what suits you. Open any opportunity for the full details.',
-    fSearch: 'Search', fSearchHint: 'For example: repair, food, pets', fIndustry: 'Field', fBudget: 'Starting budget', fDifficulty: 'Difficulty', fSort: 'Order', fClear: 'Clear filters',
-    anyIndustry: 'All fields', anyBudget: 'Any budget', upTo: (e) => `Up to ${e}`, anyDifficulty: 'Any difficulty', sortNew: 'Newest first', sortScore: 'Highest score first', sortCost: 'Lowest cost first',
+    howTitle: 'How to use Opportunity Radar',
+    how1: 'Choose an industry', how1b: 'Every opportunity belongs to an industry and a specific subcategory. Filters narrow the list to your budget and situation.',
+    how2: 'See what the news supports', how2b: 'We read public sources such as the BBC, The Guardian and Google Trends and link the items that mention a matching need.',
+    how3: 'Study the profile', how3b: 'Open an opportunity to see costs, risks, needed skills, first steps and the legal rules.',
+    topTitle: 'Top 5 opportunities', topSub: 'The highest scores among ideas that appear in current news. Scores and costs are automatic estimates, so use them as a starting point for your own research.',
+    allTitle: 'All opportunities', allSub: 'Search or use the filters. All money figures are estimates, not guaranteed results.',
+    fSearch: 'Search', fSearchHint: 'For example: coffee, software', fIndustry: 'Industry', fBudget: 'Required investment', fDifficulty: 'Difficulty', fSort: 'Order', fClear: 'Clear filters',
+    anyIndustry: 'All industries', anyBudget: 'Any budget', upTo: (e) => `Up to ${e}`, anyDifficulty: 'Any difficulty', sortNew: 'Newest first', sortScore: 'Highest score first', sortCost: 'Lowest cost first',
     count: (n, all) => n === all ? `${n} ${n === 1 ? 'opportunity' : 'opportunities'}` : `${n} of ${all} opportunities`,
-    noMatch: 'Nothing matches these filters. Try a larger budget or clear the filters.',
-    noTop: 'No opportunities yet. They appear here once the news has been read.', loading: 'Reading the latest news. The first visit can take up to 30 seconds.',
+    noMatch: 'Nothing matches these filters. Remove one filter or raise the investment limit.',
+    noTop: 'No current news matches an opportunity yet. You can still browse all industries.', loading: 'Reading the latest news. The first visit can take up to 30 seconds.',
     of100: 'out of 100', scoreAria: (n) => `Score ${n} out of 100`, toStart: 'estimated cost to start', details: 'View details', hide: 'Hide details', found: (d) => `Found ${d}`,
     Easy: 'Easy to start', Medium: 'Medium difficulty', Hard: 'Hard to start',
     tab1: 'The opportunity', tab2: 'How to start', tab3: 'Legal rules',
     enOnly: 'This text is only available in English.',
-    fProblem: 'The problem it solves', fCustomers: 'Who would pay', fRevenue: 'How you earn', fMoney: 'What the starting money is for (estimate)', fRisks: 'Main risks', fComp: 'Who already does this (not checked)', noComp: 'None named with confidence. That does not mean there are none.',
+    fProblem: 'Why this opportunity exists', fCustomers: 'Target customers', fRevenue: 'Revenue model', fMoney: 'Startup investment (estimate)', fRisks: 'Potential risks', fComp: 'Who already does this (not checked)', noComp: 'None named with confidence. That does not mean there are none.',
     fWhy: 'Why now? (our interpretation)', fCountries: 'Countries mentioned in the news', fSources: 'The news behind it', srcNote: '', moreSources: (n) => `Show ${n} more`, fScore: 'How the score was made', fAnalysed: 'Analysed by', evidence: (a, d) => `${a}. Latest evidence: ${d}`,
     startTip: 'These are practical suggestions and rough estimates, not market facts. Read the “Legal rules” tab before you take money.', startTipGeneral: 'This is a general template. No specific plan has been written for this opportunity yet. Read the “Legal rules” tab before you take money.',
     steps: 'First steps from zero', needs: 'What you need', find: 'Where to find your first customers', first: 'Getting the first paying customer', test: 'Testing it cheaply', budget: 'Starting budget (estimate)', monthly: 'Monthly running costs (estimate)', monthlyMore: 'Taxes, social and health insurance and your own pay come on top.',
@@ -270,42 +290,80 @@ const UI = {
     confirmed: 'Confirmed', recommendation: 'Our advice', check: 'Confirm with an expert', unclear: 'Law unclear',
     checked: (d) => `Checked ${d}.`, rules: 'Rules for this business', rulesFor: (t) => `Rules for this business: ${t}`, notResearched: 'Not researched yet. Ask the authorities below which permits this business needs.', noTopic: 'No special permit topic was identified. Confirm this with the authorities below.',
     complexity: (l) => `Legal complexity: ${l}`, jurisdiction: (j) => `Applies to: ${j}`, ask: 'Who to ask', show: 'Show rules', hideRules: 'Hide rules',
-    scoreTitle: 'What the score means', scoreSub: 'Every opportunity gets up to 100 points. A higher score means it looks easier to begin and gets more attention in the news. It does not promise income.',
+    scoreTitle: 'What the score means', scoreSub: 'Every opportunity gets up to 100 points. A higher score means it looks easier to begin or gets more attention in the news. AI suggestions without matching news get 0 of 25 points for attention. The score does not promise income.',
     market_demand: 'Attention in the news', competition_gap: 'Room among competitors', low_startup_cost: 'Low cost to start', profit_potential: 'Profit potential', scalability: 'Room to grow', future_relevance: 'Future relevance',
     points: (n) => `up to ${n} points`,
     g: { market_demand: 'Counts how many news items and different sources mention the need.', competition_gap: 'How much space there seems to be next to existing providers.', low_startup_cost: 'The less money you need, the more points. This follows a fixed rule.', profit_potential: 'How much could be left after costs.', scalability: 'Whether it can grow beyond your own working hours.', future_relevance: 'Whether the need is likely to last.' },
     newsTitle: 'Where the news comes from', newsSub: 'We store only the headline, a short summary and the link. If a source cannot be reached, the others still work.',
     ok: 'Working', failed: 'Not reached', not_configured: 'Not connected', items: (n, m) => `${n} items read, ${m} new`, srcFailed: 'No answer at the last check', srcOff: 'Optional source, switched off', noSources: 'The news has not been read yet.', updating: 'The news is being read now.',
-    footTitle: 'Good to know', foot1: 'News links and quotes always come from the original sources. For ideas found by our fixed rules, news attention is counted, and the other points, costs, risks and competitor types are preset estimates for each type of business. Ideas marked “Claude Code” were scored by AI.',
+    footTitle: 'Good to know', foot1: 'News links and quotes always come from the original sources. The business profiles were written with AI, and their costs, points, risks and competitor types are preset estimates for each type of business. Attention in the news is counted by a fixed rule.',
     foot2: 'Start plans are suggestions. Legal notes for Azerbaijan and Germany are general information with the date each source was checked. They are not legal advice.', foot3: 'Opportunity Radar does not sell anything and does not ask for your personal data.',
     errServer: 'The results cannot be loaded right now. Check your internet connection. We keep trying automatically.', errRun: (t) => `The last news check (${t}) did not succeed. Please try again in a few minutes.`, errLang: 'The Azerbaijani text could not be loaded. Reload the page to try again.',
+    navInd: 'Industries',
+    indTitle: 'Browse by industry',
+    indSub: 'Choose an industry to see its opportunities. The number shows how many profiles it has.',
+    fSub: 'Subcategory',
+    fMore: 'More filters',
+    fProfit: 'Expected profit potential',
+    fCompetition: 'Competition',
+    fChannel: 'Online or offline',
+    fAudience: 'Customers',
+    fMarket: 'Market',
+    fModel: 'Business model',
+    fEvidence: 'Backed by news or AI idea',
+    any: 'Any',
+    anySub: 'All subcategories',
+    other: 'Other',
+    sortBest: 'News-backed first',
+    evNews: 'Seen in the news',
+    evIdea: 'AI suggestion',
+    evNewsB: 'Current news items mention a matching need, and we link them. This shows attention, not proven demand.',
+    evIdeaB: 'A profile written with AI that no current news item supports yet. Treat it as an idea to test. None of the opportunities here has been verified as a proven market.',
+    fDemand: 'Market demand',
+    noDemand: 'No current news item matches this idea, so demand is unproven. Test it with real customers before you invest.',
+    fCosts: 'Monthly operating costs (estimate)',
+    fSkills: 'Required skills and resources',
+    fExpansion: 'Expansion opportunities',
+    fSteps: 'Suggested first steps',
+    fGrowth: 'Scalability',
+    estNote: 'Costs, profit potential and competition are estimates written with AI. They are not guaranteed results.',
+    startTipPartial: 'The first steps, skills and costs below are written for this business. Finding customers and the 90-day plan are a general template. Read the “Legal rules” tab before you take money.',
+    needSkills: 'Skills and resources',
+    level: { low: 'Low', medium: 'Medium', high: 'High' },
+    channel: { online: 'Online', offline: 'Offline', hybrid: 'Online and offline' },
+    audience: { b2b: 'Companies (B2B)', b2c: 'Consumers (B2C)', both: 'Companies and consumers' },
+    market: { local: 'Local', intl: 'International', both: 'Local and international' },
+    model: { new: 'Startup model', established: 'Established model' },
+    demandNews: (n, m) => `${n} current news ${n === 1 ? 'item' : 'items'} from ${m} ${m === 1 ? 'source' : 'sources'} mention a related need. This shows attention, not proven demand.`,
+    showMore: (n) => `Show ${n} more`,
+    sectorAria: (name, n) => `${name}: ${n} opportunities`,
   },
   az: {
-    skip: 'İmkanlara keç', navLabel: 'Əsas menyu', langLabel: 'Dil', docTitle: 'Opportunity Radar: xəbərlərdən kiçik biznes ideyaları',
+    skip: 'İmkanlara keç', navLabel: 'Əsas menyu', langLabel: 'Dil', docTitle: 'Opportunity Radar: sahələr üzrə biznes imkanları',
     navHow: 'Necə işləyir', navTop: 'İlk 5', navAll: 'Bütün imkanlar', navScore: 'Qiymətləndirmə', navNews: 'Xəbər mənbələri',
-    heroTitle: 'Bugünkü xəbərlər əsasında kiçik büdcə ilə başlaya biləcəyiniz biznesi tapın',
-    heroLead: 'Opportunity Radar açıq biznes və texnologiya xəbərlərini oxuyur və insanların nəyə ehtiyacı ola biləcəyini göstərir. Hər ideya üçün başlamağın neçəyə başa gələcəyini, ilk addımları, Azərbaycan və Almaniyada hansı qaydaların keçərli olduğunu görürsünüz.',
-    heroCta: 'İlk 5 imkana baxın', heroHow: 'Necə işləyir',
-    glance: 'Hazırda', sFound: 'imkan tapılıb', sCheap: '1.000 avrodan az pulla başlamaq olar', sNews: 'xəbər oxunub',
+    heroTitle: 'Bütün əsas sahələrdə biznes imkanlarını kəşf edin',
+    heroLead: 'Konkret biznes ideyalarını xərc, rəqabət və çətinlik üzrə müqayisə edin. Opportunity Radar açıq xəbərləri yoxlayıb hansı ideyaların diqqət çəkdiyini göstərir, ilk addımları, Azərbaycan və Almaniya üçün hüquqi qeydləri təqdim edir.',
+    heroCta: 'Sahələrə baxın', heroHow: 'Necə işləyir',
+    glance: 'Hazırda', sFound: 'imkan profili', sCheap: 'hazırkı xəbərlərdə görünür', sNews: 'xəbər oxunub',
     updated: (t) => `Xəbərlər son dəfə yoxlanıb: ${t}`, never: 'Xəbərlər hələ yoxlanmayıb.', run: 'Yeni imkanları yoxla', running: 'Xəbərlər oxunur…',
     schedAuto: 'Sayta daxil olan olduqda xəbərlər avtomatik yenidən yoxlanır.', schedNext: (t) => `Növbəti avtomatik yoxlama: ${t}`, schedOff: 'Gündəlik avtomatik yoxlama söndürülüb. İndi yoxlamaq üçün düyməyə basın.',
     toastFresh: (t) => `Ən son nəticələrə baxırsınız. Xəbərlər ${t} yoxlanıb, yenidən yoxlama ən tezi 10 dəqiqədən bir aparılır.`, toastDone: 'Nəticələr yenidir.',
-    howTitle: 'Xəbərdən biznes planına',
-    how1: 'Xəbərləri oxuyuruq', how1b: 'BBC, The Guardian və Google Trends kimi tanınmış açıq mənbələrdən xəbər başlıqları toplanır.',
-    how2: 'Ehtiyac axtarırıq', how2b: 'Xəbərdə insanların həlli üçün pul ödədiyi problem varsa, o, uyğun kiçik biznes növü ilə tutuşdurulur və bal alır.',
-    how3: 'Siz plan alırsınız', how3b: 'İmkanı açın: arxasındakı xəbərləri, ilk 90 günün planını və hüquqi qaydaları görəcəksiniz.',
-    topTitle: 'İlk 5 imkan', topSub: 'Hazırda ən yüksək bal toplayan beş imkan. Ballar və xərclər avtomatik təxminlərdir, onları öz araşdırmanız üçün başlanğıc nöqtəsi kimi götürün.',
-    allTitle: 'Bütün imkanlar', allSub: 'Axtarış edin və ya siyahını özünüzə uyğun daraldın. Ətraflı məlumat üçün istənilən imkanı açın.',
-    fSearch: 'Axtarış', fSearchHint: 'Məsələn: təmir, qida, heyvan', fIndustry: 'Sahə', fBudget: 'Başlanğıc büdcəsi', fDifficulty: 'Çətinlik', fSort: 'Sıralama', fClear: 'Filtrləri təmizlə',
+    howTitle: 'Opportunity Radar-dan necə istifadə etməli',
+    how1: 'Sahə seçin', how1b: 'Hər imkan bir sahəyə və konkret alt kateqoriyaya aiddir. Filtrlər siyahını büdcənizə və vəziyyətinizə uyğun daraldır.',
+    how2: 'Xəbərlərin nəyi dəstəklədiyini görün', how2b: 'BBC, The Guardian və Google Trends kimi açıq mənbələri oxuyur və uyğun ehtiyacdan bəhs edən xəbərlərə keçid veririk.',
+    how3: 'Profili öyrənin', how3b: 'İmkanı açın: xərcləri, riskləri, lazım olan bacarıqları, ilk addımları və hüquqi qaydaları görəcəksiniz.',
+    topTitle: 'İlk 5 imkan', topSub: 'Hazırkı xəbərlərdə görünən ideyalar arasında ən yüksək ballar. Ballar və xərclər avtomatik təxminlərdir, onları öz araşdırmanız üçün başlanğıc nöqtəsi kimi götürün.',
+    allTitle: 'Bütün imkanlar', allSub: 'Axtarış edin və ya filtrlərdən istifadə edin. Bütün məbləğlər təxminidir, zəmanətli nəticə deyil.',
+    fSearch: 'Axtarış', fSearchHint: 'Məsələn: qəhvə, proqram', fIndustry: 'Sahə', fBudget: 'Lazım olan investisiya', fDifficulty: 'Çətinlik', fSort: 'Sıralama', fClear: 'Filtrləri təmizlə',
     anyIndustry: 'Bütün sahələr', anyBudget: 'İstənilən büdcə', upTo: (e) => `${e} qədər`, anyDifficulty: 'İstənilən çətinlik', sortNew: 'Əvvəlcə yenilər', sortScore: 'Əvvəlcə yüksək ballılar', sortCost: 'Əvvəlcə ucuz olanlar',
     count: (n, all) => n === all ? `${n} imkan` : `${all} imkandan ${n}-i göstərilir`.replace(/(\d+)-i/, (_, x) => x + suffix(+x)),
-    noMatch: 'Bu filtrlərə uyğun imkan yoxdur. Büdcəni artırın və ya filtrləri təmizləyin.',
-    noTop: 'Hələ imkan yoxdur. Xəbərlər oxunandan sonra burada görünəcək.', loading: 'Son xəbərlər oxunur. İlk açılış 30 saniyəyə qədər çəkə bilər.',
+    noMatch: 'Bu filtrlərə uyğun imkan yoxdur. Bir filtri götürün və ya investisiya həddini artırın.',
+    noTop: 'Hələ heç bir imkana uyğun xəbər yoxdur. Bütün sahələrə yenə də baxa bilərsiniz.', loading: 'Son xəbərlər oxunur. İlk açılış 30 saniyəyə qədər çəkə bilər.',
     of100: '100 baldan', scoreAria: (n) => `100 baldan ${n}`, toStart: 'təxmini başlanğıc xərci', details: 'Ətraflı bax', hide: 'Gizlət', found: (d) => `Tapılıb: ${d}`,
     Easy: 'Başlamaq asandır', Medium: 'Orta çətinlik', Hard: 'Başlamaq çətindir',
     tab1: 'İmkan haqqında', tab2: 'Necə başlamalı', tab3: 'Hüquqi qaydalar',
     enOnly: 'Bu mətn yalnız ingilis dilində mövcuddur.',
-    fProblem: 'Hansı problemi həll edir', fCustomers: 'Kim pul ödəyər', fRevenue: 'Necə qazanırsınız', fMoney: 'Başlanğıc pulu nəyə gedir (təxmini)', fRisks: 'Əsas risklər', fComp: 'Bu işi artıq kim görür (yoxlanmayıb)', noComp: 'Əminliklə ad çəkilməyib. Bu, rəqib olmadığı demək deyil.',
+    fProblem: 'Bu imkan niyə var', fCustomers: 'Hədəf müştərilər', fRevenue: 'Gəlir modeli', fMoney: 'Başlanğıc investisiyası (təxmini)', fRisks: 'Mümkün risklər', fComp: 'Bu işi artıq kim görür (yoxlanmayıb)', noComp: 'Əminliklə ad çəkilməyib. Bu, rəqib olmadığı demək deyil.',
     fWhy: 'Niyə məhz indi? (bizim şərhimiz)', fCountries: 'Xəbərlərdə adı çəkilən ölkələr', fSources: 'Arxasındakı xəbərlər', srcNote: 'Başlıqlar və sitatlar mənbənin orijinal dilində göstərilir.', moreSources: (n) => `Daha ${n} xəbər göstər`, fScore: 'Bal necə hesablanıb', fAnalysed: 'Təhlil edən', evidence: (a, d) => `${a}. Son əsas: ${d}`,
     startTip: 'Bunlar praktik tövsiyələr və təxmini hesablamalardır, bazar faktları deyil. Pul qəbul etməzdən əvvəl “Hüquqi qaydalar” bölməsini oxuyun.', startTipGeneral: 'Bu, ümumi şablondur. Bu imkan üçün hələ ayrıca plan yazılmayıb. Pul qəbul etməzdən əvvəl “Hüquqi qaydalar” bölməsini oxuyun.',
     steps: 'Sıfırdan ilk addımlar', needs: 'Nə lazımdır', find: 'İlk müştəriləri harada tapmalı', first: 'Pul ödəyən ilk müştərini qazanmaq', test: 'Az xərclə sınamaq', budget: 'Başlanğıc büdcəsi (təxmini)', monthly: 'Aylıq xərclər (təxmini)', monthlyMore: 'Vergilər, sosial və tibbi sığorta, öz əməyinizin haqqı buna daxil deyil.',
@@ -315,15 +373,53 @@ const UI = {
     confirmed: 'Təsdiqlənib', recommendation: 'Məsləhətimiz', check: 'Mütəxəssislə dəqiqləşdirin', unclear: 'Qanun aydın deyil',
     checked: (d) => `Yoxlanıb: ${d}.`, rules: 'Bu biznes üçün qaydalar', rulesFor: (t) => `Bu biznes üçün qaydalar: ${t}`, notResearched: 'Hələ araşdırılmayıb. Bu biznes üçün hansı icazələrin lazım olduğunu aşağıdakı orqanlardan soruşun.', noTopic: 'Xüsusi icazə mövzusu müəyyən edilməyib. Bunu aşağıdakı orqanlarla dəqiqləşdirin.',
     complexity: (l) => `Hüquqi mürəkkəblik: ${l}`, jurisdiction: (j) => `Tətbiq olunur: ${j}`, ask: 'Kimdən soruşmalı', show: 'Qaydaları göstər', hideRules: 'Qaydaları gizlət',
-    scoreTitle: 'Bal nə deməkdir', scoreSub: 'Hər imkan ən çoxu 100 bal ala bilər. Yüksək bal o deməkdir ki, başlamaq daha asan görünür və mövzu xəbərlərdə daha çox yer alır. Bal gəlir vəd etmir.',
+    scoreTitle: 'Bal nə deməkdir', scoreSub: 'Hər imkan ən çoxu 100 bal ala bilər. Yüksək bal o deməkdir ki, başlamaq daha asan görünür və ya mövzu xəbərlərdə daha çox yer alır. Uyğun xəbəri olmayan süni intellekt təklifləri maraq üzrə 25 baldan 0 alır. Bal gəlir vəd etmir.',
     market_demand: 'Xəbərlərdə maraq', competition_gap: 'Rəqiblər arasında yer', low_startup_cost: 'Aşağı başlanğıc xərci', profit_potential: 'Qazanc potensialı', scalability: 'Böyümə imkanı', future_relevance: 'Gələcəkdə aktuallıq',
     points: (n) => `${n} bala qədər`,
     g: { market_demand: 'Ehtiyacın neçə xəbərdə və neçə fərqli mənbədə çəkildiyini sayır.', competition_gap: 'Mövcud rəqiblərin yanında nə qədər yer qaldığını göstərir.', low_startup_cost: 'Nə qədər az pul lazımdırsa, bir o qədər çox bal verilir. Sabit qayda ilə hesablanır.', profit_potential: 'Xərclərdən sonra nə qədər qala biləcəyini göstərir.', scalability: 'Biznesin yalnız sizin iş saatlarınızla məhdudlaşıb-məhdudlaşmadığını göstərir.', future_relevance: 'Ehtiyacın uzunmüddətli olub-olmayacağını göstərir.' },
     newsTitle: 'Xəbərlər haradan gəlir', newsSub: 'Yalnız başlığı, qısa xülasəni və keçidi saxlayırıq. Bir mənbə açılmasa belə, digərləri işləyir.',
     ok: 'İşləyir', failed: 'Cavab yoxdur', not_configured: 'Qoşulmayıb', items: (n, m) => `${n} xəbər oxunub, ${m} yeni`, srcFailed: 'Son yoxlamada cavab alınmadı', srcOff: 'Əlavə mənbə, söndürülüb', noSources: 'Xəbərlər hələ oxunmayıb.', updating: 'Xəbərlər indi oxunur.',
-    footTitle: 'Bilmək faydalıdır', foot1: 'Xəbər keçidləri və sitatlar həmişə orijinal mənbələrdən götürülür. Sabit qaydalarımızla tapılan ideyalarda xəbərlərdəki maraq sayılır, digər ballar, xərclər, risklər və rəqib növləri isə hər biznes növü üçün əvvəlcədən verilmiş təxminlərdir. “Claude Code” qeyd olunan ideyaları süni intellekt qiymətləndirib.',
+    footTitle: 'Bilmək faydalıdır', foot1: 'Xəbər keçidləri və sitatlar həmişə orijinal mənbələrdən götürülür. Biznes profilləri süni intellektlə yazılıb, xərclər, ballar, risklər və rəqib növləri hər biznes növü üçün əvvəlcədən verilmiş təxminlərdir. Xəbərlərdəki maraq sabit qayda ilə sayılır.',
     foot2: 'Başlanğıc planları tövsiyə xarakterlidir. Azərbaycan və Almaniya üzrə hüquqi qeydlər ümumi məlumatdır və hər mənbənin yoxlanma tarixi göstərilir. Bunlar hüquqi məsləhət deyil.', foot3: 'Opportunity Radar heç nə satmır və şəxsi məlumatlarınızı istəmir.',
     errServer: 'Nəticələri hazırda yükləmək mümkün deyil. İnternet bağlantınızı yoxlayın. Avtomatik olaraq yenidən cəhd edirik.', errRun: (t) => `Xəbərlərin son yoxlanması (${t}) alınmadı. Bir neçə dəqiqədən sonra yenidən cəhd edin.`, errLang: 'Azərbaycan dilindəki mətn yüklənmədi. Yenidən cəhd etmək üçün səhifəni yeniləyin.',
+    navInd: 'Sahələr',
+    indTitle: 'Sahələr üzrə baxın',
+    indSub: 'İmkanlarını görmək üçün sahə seçin. Rəqəm həmin sahədə neçə profil olduğunu göstərir.',
+    fSub: 'Alt kateqoriya',
+    fMore: 'Əlavə filtrlər',
+    fProfit: 'Gözlənilən qazanc potensialı',
+    fCompetition: 'Rəqabət',
+    fChannel: 'Onlayn və ya oflayn',
+    fAudience: 'Müştərilər',
+    fMarket: 'Bazar',
+    fModel: 'Biznes modeli',
+    fEvidence: 'İdeyanın mənbəyi',
+    any: 'Fərq etmir',
+    anySub: 'Bütün alt kateqoriyalar',
+    other: 'Digər',
+    sortBest: 'Əvvəlcə xəbərlərdə görünənlər',
+    evNews: 'Xəbərlərdə görünür',
+    evIdea: 'Süni intellekt təklifi',
+    evNewsB: 'Hazırkı xəbərlərdə uyğun ehtiyacdan bəhs olunur və keçidləri veririk. Bu, marağı göstərir, tələbatı sübut etmir.',
+    evIdeaB: 'Süni intellektlə yazılmış, hələ heç bir xəbərlə dəstəklənməyən profil. Onu sınanmalı ideya kimi qəbul edin. Buradakı heç bir imkan sübut olunmuş bazar kimi təsdiqlənməyib.',
+    fDemand: 'Bazar tələbatı',
+    noDemand: 'Hazırda bu ideyaya uyğun xəbər yoxdur, ona görə tələbat sübut olunmayıb. Pul qoymazdan əvvəl real müştərilərlə sınayın.',
+    fCosts: 'Aylıq əməliyyat xərcləri (təxmini)',
+    fSkills: 'Lazım olan bacarıq və resurslar',
+    fExpansion: 'Genişlənmə imkanları',
+    fSteps: 'Tövsiyə olunan ilk addımlar',
+    fGrowth: 'Böyümə potensialı',
+    estNote: 'Xərclər, qazanc potensialı və rəqabət süni intellektlə yazılmış təxminlərdir. Bunlar zəmanətli nəticə deyil.',
+    startTipPartial: 'Aşağıdakı ilk addımlar, bacarıqlar və xərclər bu biznes üçün yazılıb. Müştəri tapmaq və 90 günlük plan isə ümumi şablondur. Pul qəbul etməzdən əvvəl “Hüquqi qaydalar” bölməsini oxuyun.',
+    needSkills: 'Bacarıq və resurslar',
+    level: { low: 'Aşağı', medium: 'Orta', high: 'Yüksək' },
+    channel: { online: 'Onlayn', offline: 'Oflayn', hybrid: 'Onlayn və oflayn' },
+    audience: { b2b: 'Şirkətlər (B2B)', b2c: 'Fərdi müştərilər (B2C)', both: 'Şirkətlər və fərdi müştərilər' },
+    market: { local: 'Yerli', intl: 'Beynəlxalq', both: 'Yerli və beynəlxalq' },
+    model: { new: 'Startap modeli', established: 'Sınanmış model' },
+    demandNews: (n, m) => `${m} mənbədən ${n} xəbərdə əlaqəli ehtiyacdan bəhs olunur. Bu, marağı göstərir, tələbatı sübut etmir.`,
+    showMore: (n) => `Daha ${n} imkan göstər`,
+    sectorAria: (name, n) => `${name}: ${n} imkan`,
   },
 };
 // Azerbaijani possessive ending for a number, by vowel harmony: 1-i, 3-ü, 6-sı, 10-u, 40-ı.
@@ -449,26 +545,38 @@ function bar(label, share, points, text) {
 function opportunityPanel(o) {
   const source = (s) => el('div', { className: 'source' }, link(s.url, headline(s.title)), ' ', el('small', {}, sourceName(s.source)),
     s.quote && s.quote !== s.title ? el('blockquote', {}, `“${headline(s.quote)}”`) : null);
-  const [shown, rest] = [o.sources.slice(0, 3), o.sources.slice(3)];
+  const [first, rest] = [o.sources.slice(0, 3), o.sources.slice(3)];
+  const run = o.guide.start;
+  const facts = [[t.fCompetition, t.level[o.competition]], [t.fDifficulty, t[o.difficulty] ?? o.difficulty], [t.fProfit, t.level[o.profit]], [t.fGrowth, t.level[o.growth]],
+    [t.fChannel, t.channel[o.channel]], [t.fAudience, t.audience[o.audience]], [t.fMarket, t.market[o.market]], [t.fModel, t.model[o.model]]].filter(([, v]) => v);
+  const news = o.sources.length > 0;
   return [
     !has(o.name) ? tip(t.enOnly) : null,
+    el('dl', { className: 'facts wide' }, facts.map(([k, v]) => el('div', {}, el('dt', {}, k), el('dd', {}, v)))),
     field(t.fProblem, tr(o.problem)), field(t.fCustomers, tr(o.target_customers)),
-    field(t.fRevenue, tr(o.revenue_model)), field(t.fMoney, tr(o.capital_notes)),
-    field(t.fRisks, bullets(o.risks)), field(t.fComp, o.competitors.length ? bullets(o.competitors) : t.noComp),
-    field(t.fWhy, tr(o.why_now), 'wide'),
-    field(t.fSources, el('div', {}, t.srcNote ? el('p', { className: 'dim' }, t.srcNote) : null, shown.map(source),
-      rest.length ? el('details', { className: 'more' }, el('summary', {}, t.moreSources(rest.length)), rest.map(source)) : null), 'wide'),
+    field(t.fDemand, news ? t.demandNews(o.sources.length, new Set(o.sources.map((s) => s.source)).size) : t.noDemand, 'wide'),
+    field(t.fMoney, `${range(o.capital_min_eur, o.capital_max_eur)}. ${dot(tr(o.capital_notes))}`),
+    field(t.fCosts, `${run.monthly ? `${range(...run.monthly)}. ` : ''}${dot(tr(run.monthly_notes))} ${t.monthlyMore}`),
+    field(t.fRevenue, tr(o.revenue_model)), field(t.fComp, o.competitors.length ? bullets(o.competitors) : t.noComp),
+    field(t.fSkills, bullets(o.skills ?? run.needs)), field(t.fRisks, bullets(o.risks)),
+    field(t.fSteps, el('ol', {}, run.steps.map((x) => el('li', {}, tr(x))))),
+    o.expansion ? field(t.fExpansion, tr(o.expansion)) : null,
+    el('p', { className: 'wide dim' }, t.estNote),
+    o.why_now ? field(t.fWhy, tr(o.why_now), 'wide') : null,
+    news ? field(t.fSources, el('div', {}, t.srcNote ? el('p', { className: 'dim' }, t.srcNote) : null, first.map(source),
+      rest.length ? el('details', { className: 'more' }, el('summary', {}, t.moreSources(rest.length)), rest.map(source)) : null), 'wide') : null,
     field(t.fScore, el('div', {}, Object.entries(o.breakdown).map(([k, c]) => bar(t[k], c.points / c.max, `${c.points} / ${c.max}`, tr(c.reason)))), 'wide'),
-    field(t.fCountries, o.countries.map(tr).join(', ')), field(t.fAnalysed, t.evidence(tr(o.analyzed_by), date(o.updated_at))),
+    o.countries.length ? field(t.fCountries, o.countries.map(tr).join(', ')) : null,
+    o.analyzed_by ? field(t.fAnalysed, t.evidence(tr(o.analyzed_by), date(o.updated_at))) : null,
   ].filter(Boolean);
 }
 
 function startPanel(o) {
-  const { start: s, specific } = o.guide;
+  const { start: s, specific, partial } = o.guide;
   return [
-    tip(specific ? t.startTip : t.startTipGeneral),
+    tip(partial ? t.startTipPartial : specific ? t.startTip : t.startTipGeneral),
     field(t.steps, el('ol', {}, s.steps.map((x) => el('li', {}, tr(x)))), 'wide'),
-    field(t.needs, bullets(s.needs)), field(t.find, bullets(s.find)),
+    field(partial ? t.needSkills : t.needs, bullets(s.needs)), field(t.find, bullets(s.find)),
     field(t.first, tr(s.first)), field(t.test, tr(s.test)),
     field(t.budget, `${range(o.capital_min_eur, o.capital_max_eur)}. ${dot(tr(o.capital_notes))}`),
     field(t.monthly, `${s.monthly ? `${range(...s.monthly)}. ` : ''}${dot(tr(s.monthly_notes))} ${t.monthlyMore}`),
@@ -517,7 +625,7 @@ function card(o, place) {
   const node = remember(el('details', { className: 'opp' },
     el('summary', {}, score,
       el('div', {}, el('h3', {}, tr(o.name)), el('p', { className: 'desc' }, tr(o.description)),
-        el('div', { className: 'meta' }, el('span', {}, tr(o.industry)), el('span', {}, t[o.difficulty] ?? o.difficulty), el('span', {}, t.found(date(o.discovered_at))))),
+        el('div', { className: 'meta' }, el('span', { className: `badge ${o.evidence}` }, o.evidence === 'news' ? t.evNews : t.evIdea), el('span', {}, o.sub_name ? `${tr(o.industry)}: ${lang === 'az' ? lower(tr(o.sub_name)) : o.sub_name}` : tr(o.industry)), el('span', {}, t[o.difficulty] ?? o.difficulty), o.discovered_at ? el('span', {}, t.found(date(o.discovered_at))) : null)),
       el('div', { className: 'side' }, el('div', {}, el('strong', {}, range(o.capital_min_eur, o.capital_max_eur)), el('small', {}, t.toStart)), toggle(t.details, t.hide)))), view, 'open');
   // The body is built when the card is first opened, which keeps the page light on phones.
   const fill = () => { if (node.open && node.childElementCount === 1) node.append(...tabs([[t.tab1, () => opportunityPanel(o)], [t.tab2, () => startPanel(o)], [t.tab3, () => legalPanel(o, view)]], view)); };
@@ -534,29 +642,80 @@ let langError = false;
 const empty = (text) => [el('p', { className: 'empty' }, text)];
 const options = (select, list) => { const keep = select.value; select.replaceChildren(...list.map(([value, text]) => el('option', { value }, text))); select.value = list.some(([v]) => v === keep) ? keep : list[0][0]; };
 
+const PAGE = 20;
+const FILTERS = ['fi', 'fsub', 'fb', 'fp', 'fc', 'fd', 'fch', 'fa', 'fm', 'fmo', 'fe'];
+let limit = PAGE;
+const every = () => (data ? [...data.latest, ...data.ideas] : []);
+
+function renderSubs() {
+  const industry = data?.taxonomy.find((i) => i.id === $('fi').value);
+  options($('fsub'), [['', t.anySub], ...(industry?.subs ?? []).map((s) => [s.id, tr(s.name)])]);
+  $('fsub').disabled = !industry;
+}
+
 function renderFilters() {
-  const industries = [...new Set((data?.latest ?? []).map((o) => o.industry))].map((x) => [x, tr(x)]).sort((a, b) => a[1].localeCompare(b[1], lang));
-  options($('fi'), [['', t.anyIndustry], ...industries]);
-  options($('fb'), [['', t.anyBudget], ...[300, 500, 700, 1000].map((n) => [String(n), t.upTo(lang === 'az' ? `${num(n)} avroya` : euro(n))])]);
-  options($('fd'), [['', t.anyDifficulty], ...['Easy', 'Medium', 'Hard'].map((d) => [d, t[d]])]);
-  options($('fs'), [['new', t.sortNew], ['score', t.sortScore], ['cost', t.sortCost]]);
+  const all = every();
+  const other = all.some((o) => o.industry_id === 'other') ? [['other', t.other]] : [];
+  options($('fi'), [['', t.anyIndustry], ...(data?.taxonomy ?? []).map((i) => [i.id, tr(i.name)]), ...other]);
+  renderSubs();
+  options($('fb'), [['', t.anyBudget], ...[500, 1000, 5000, 20000, 50000].map((n) => [String(n), t.upTo(lang === 'az' ? `${num(n)} avroya` : euro(n))])]);
+  const kinds = (id, names, keys = Object.keys(names)) => options($(id), [['', t.any], ...keys.map((k) => [k, names[k]])]);
+  kinds('fp', t.level, ['high', 'medium', 'low']);
+  kinds('fc', t.level);
+  kinds('fd', t, ['Easy', 'Medium', 'Hard']);
+  kinds('fch', t.channel);
+  kinds('fa', t.audience, ['b2b', 'b2c']);
+  kinds('fm', t.market, ['local', 'intl']);
+  kinds('fmo', t.model);
+  kinds('fe', { news: t.evNews, idea: t.evIdea });
+  options($('fs'), [['best', t.sortBest], ['score', t.sortScore], ['cost', t.sortCost], ['new', t.sortNew]]);
   $('q').placeholder = t.fSearchHint;
+}
+
+function renderSectors() {
+  const all = every();
+  $('sectors').replaceChildren(...(data ? data.taxonomy.map((i) => {
+    const n = all.filter((o) => o.industry_id === i.id).length;
+    const b = el('button', { type: 'button', className: 'sector' }, el('strong', {}, tr(i.name), el('span', {}, String(n))), el('small', {}, i.subs.map((s) => tr(s.name)).join(', ')));
+    b.dataset.id = i.id;
+    b.setAttribute('aria-pressed', $('fi').value === i.id);
+    b.onclick = () => { clearFilters(); $('fi').value = i.id; renderSubs(); renderList(); $('all').scrollIntoView(); };
+    return b;
+  }) : empty(t.loading)));
+}
+
+function clearFilters() {
+  ['q', ...FILTERS].forEach((id) => { $(id).value = ''; });
+  limit = PAGE;
+  renderSubs();
 }
 
 function renderList() {
   if (!data) return;
   const fold = (s) => s.toLocaleLowerCase(lang).replace(/i̇/g, 'i');
   const words = fold($('q').value).split(/\s+/).filter(Boolean);
-  const [fi, fb, fd, fs] = ['fi', 'fb', 'fd', 'fs'].map((id) => $(id).value);
-  const list = data.latest.filter((o) => {
-    const text = fold([o.name, o.description, o.industry, o.problem, o.target_customers].flatMap((s) => [tr(s), s]).join(' '));
-    return words.every((w) => text.includes(w)) && (!fi || o.industry === fi) && (!fb || o.capital_max_eur <= +fb) && (!fd || o.difficulty === fd);
-  });
-  if (fs === 'score') list.sort((a, b) => b.score - a.score);
-  if (fs === 'cost') list.sort((a, b) => a.capital_max_eur - b.capital_max_eur || a.capital_min_eur - b.capital_min_eur);
-  $('count').textContent = data.latest.length ? t.count(list.length, data.latest.length) : '';
-  $('clear').hidden = !(words.length || fi || fb || fd);
-  $('latest').replaceChildren(...(list.length ? list.map((o) => card(o, 'all')) : empty(data.latest.length ? t.noMatch : t.noTop)));
+  const f = Object.fromEntries([...FILTERS, 'fs'].map((id) => [id, $(id).value]));
+  const either = (value, wanted) => !wanted || value === wanted || value === 'both';
+  const same = (value, wanted) => !wanted || value === wanted;
+  const all = every();
+  const list = all.filter((o) => same(o.industry_id, f.fi) && same(o.sub, f.fsub) && (!f.fb || o.capital_max_eur <= +f.fb)
+    && same(o.profit, f.fp) && same(o.competition, f.fc) && same(o.difficulty, f.fd) && same(o.channel, f.fch) && either(o.audience, f.fa) && either(o.market, f.fm)
+    && same(o.model, f.fmo) && same(o.evidence, f.fe)
+    && (!words.length || ((text) => words.every((w) => text.includes(w)))(fold([o.name, o.description, o.industry, o.sub_name ?? '', o.problem, o.target_customers].flatMap((s) => [tr(s), s]).join(' ')))));
+  const news = (o) => (o.evidence === 'news' ? 1 : 0);
+  const order = {
+    best: (a, b) => news(b) - news(a) || b.score - a.score,
+    score: (a, b) => b.score - a.score,
+    cost: (a, b) => a.capital_max_eur - b.capital_max_eur || a.capital_min_eur - b.capital_min_eur,
+    new: (a, b) => (b.discovered_at ?? '').localeCompare(a.discovered_at ?? ''),
+  };
+  list.sort(order[f.fs]);
+  $('count').textContent = t.count(list.length, all.length);
+  $('clear').hidden = !(words.length || FILTERS.some((id) => f[id]));
+  $('latest').replaceChildren(...(list.length ? list.slice(0, limit).map((o) => card(o, 'all')) : empty(t.noMatch)));
+  $('showmore').hidden = list.length <= limit;
+  $('showmore').textContent = t.showMore(Math.min(PAGE, list.length - limit));
+  document.querySelectorAll('.sector').forEach((b) => b.setAttribute('aria-pressed', b.dataset.id === f.fi));
 }
 
 function renderStatus() {
@@ -569,7 +728,7 @@ function renderStatus() {
   $('schedule').textContent = !d ? t.loading : d.next_run ? t.schedNext(time(d.next_run)) : run?.trigger === 'automatic' ? t.schedAuto : t.schedOff;
   const stat = (value, label) => el('div', {}, el('strong', {}, value), el('span', {}, label));
   const n = (v) => d ? num(v) : '–';
-  $('stats').replaceChildren(stat(n(d?.counts.opportunities), t.sFound), stat(n(d?.counts.under_1000), t.sCheap), stat(n(d?.counts.items), t.sNews));
+  $('stats').replaceChildren(stat(n(every().length), t.sFound), stat(n(d?.latest.length), t.sCheap), stat(n(d?.counts.items), t.sNews));
 
   const notices = [];
   if (langError) notices.push(t.errLang);
@@ -596,6 +755,7 @@ function renderAll() {
   $('guide').replaceChildren(...Object.entries(max).map(([k, m]) => bar(t[k], m / 25, t.points(m), t.g[k])));
   renderStatus();
   renderFilters();
+  renderSectors();
   $('top').replaceChildren(...(data?.top.length ? data.top.map((o) => card(o, 'top')) : empty(data ? t.noTop : t.loading)));
   if (data) renderList(); else $('latest').replaceChildren(...empty(t.loading));
 }
@@ -628,15 +788,16 @@ async function load() {
     return;
   }
   // Redraw the lists only when something changed, so an open guide does not close while an update runs.
-  const now = JSON.stringify([data.top, data.latest]);
+  const now = JSON.stringify([data.latest, data.ideas.length]);
   if (now !== shown) { shown = now; renderAll(); } else renderStatus();
   if (data.last_run?.status === 'running') setTimeout(load, 3000);
 }
 
 document.querySelectorAll('[data-lang]').forEach((b) => { b.onclick = () => { store.set('lang', b.dataset.lang); setLang(b.dataset.lang); }; });
 $('filters').onsubmit = (e) => e.preventDefault();
-$('filters').oninput = renderList;
-$('clear').onclick = () => { ['q', 'fi', 'fb', 'fd'].forEach((id) => { $(id).value = ''; }); renderList(); $('q').focus(); };
+$('filters').oninput = (e) => { limit = PAGE; if (e.target.id === 'fi') { $('fsub').value = ''; renderSubs(); } renderList(); };
+$('showmore').onclick = () => { const from = limit; limit += PAGE; renderList(); $('latest').children[from]?.querySelector('summary').focus(); };
+$('clear').onclick = () => { clearFilters(); renderList(); $('q').focus(); };
 $('run').onclick = async () => {
   $('run').disabled = true;
   $('run').textContent = t.running;

@@ -1,14 +1,21 @@
 // Joins an opportunity with its start plan, legal topics and country comparison when it is read,
 // so stored opportunities need no changes and always show the current guide.
 import { COUNTRIES, SOURCES, TOPICS } from './legal.js';
+import { LIBRARY } from '../library.js';
 import { GENERAL, START } from './start.js';
 
 export const LEGAL = { countries: COUNTRIES, sources: SOURCES, topics: TOPICS };
 
+const CLIENTS = { b2b: 'businesses', b2c: 'consumers', both: 'mixed' };
+// Library entries have their own steps, skills and costs. The rest of their plan is the general template.
+const PARTIAL = new Map(LIBRARY.map((e) => [e.id, { ...GENERAL, clients: CLIENTS[e.audience], topics: e.topics, steps: e.steps, needs: e.skills, monthly: e.monthly, monthly_notes: e.monthly_notes }]));
+
 export function guideFor(o) {
-  const plan = START[o.key.replace(/^rule:/, '')] ?? START[`key:${o.key}`] ?? o.start_guide;
+  const id = o.key.replace(/^rule:/, '');
+  const partial = PARTIAL.get(id);
+  const plan = START[id] ?? START[`key:${o.key}`] ?? o.start_guide ?? partial;
   const { kind, clients, topics, ...start } = plan ?? GENERAL;
-  return { specific: Boolean(plan), start, topics, comparison: compare(kind, clients, topics) };
+  return { specific: Boolean(plan), partial: Boolean(partial) && plan === partial, start, topics, comparison: compare(kind, clients, topics) };
 }
 
 // Fixed rules on top of the facts in legal.js. No number here is invented: where a figure is unknown, it says so.
