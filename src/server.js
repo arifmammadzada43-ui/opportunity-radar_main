@@ -6,7 +6,10 @@ import { runUpdate } from './pipeline.js';
 import { isDue, nextRun, parseTime } from './schedule.js';
 
 const PORT = Number(process.env.PORT || 3000);
-const HOST = '127.0.0.1'; // This computer only: the MVP has no login.
+// Render sets RENDER=true. Everywhere else the app stays on this computer only, because it has no login.
+const PUBLIC = process.env.RENDER === 'true';
+const HOST = PUBLIC ? '0.0.0.0' : '127.0.0.1';
+const PUBLIC_COOLDOWN_MS = 10 * 60_000; // Visitors can start at most one update per 10 minutes.
 const dailyTime = parseTime(process.env.DAILY_RUN_TIME_UTC);
 const db = openDb();
 const page = new URL('../public/index.html', import.meta.url);
@@ -25,6 +28,9 @@ if (dailyTime) {
   tick();
   setInterval(tick, 60_000);
 }
+
+// Render's free disk is wiped on restart, so collect news again when the database is empty.
+if (PUBLIC && !db.lastRun()) update('manual');
 
 const withGuide = (o) => ({ ...o, guide: guideFor(o) });
 
@@ -47,7 +53,7 @@ const json = (res, code, body) => {
 
 http.createServer(async (req, res) => {
   try {
-    if (![`localhost:${PORT}`, `${HOST}:${PORT}`].includes(req.headers.host)) return json(res, 403, { error: 'Forbidden' });
+    if (!PUBLIC && ![`localhost:${PORT}`, `${HOST}:${PORT}`].includes(req.headers.host)) return json(res, 403, { error: 'Forbidden' });
     const route = `${req.method} ${req.url.split('?')[0]}`;
     if (route === 'GET /') {
       res.writeHead(200, {
@@ -60,7 +66,9 @@ http.createServer(async (req, res) => {
     if (route === 'POST /api/run') {
       // Browsers cannot send this header from another website, so other sites cannot start updates.
       if (req.headers['x-radar'] !== '1') return json(res, 403, { error: 'Forbidden' });
-      if (db.lastRun()?.status !== 'running') update('manual');
+      const last = db.lastRun();
+      if (PUBLIC && last && Date.now() - Date.parse(last.started_at) < PUBLIC_COOLDOWN_MS) return json(res, 202, { started: false });
+      if (last?.status !== 'running') update('manual');
       return json(res, 202, { started: true });
     }
     json(res, 404, { error: 'Not found' });
